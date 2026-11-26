@@ -7,7 +7,7 @@ the gateway signs, encrypts and routes the messages, and talks to the Sahamati t
 Central Registry and AA Interoperability Graph (AIG). In FIU and FIP mode, one gateway can also
 serve several entities of the same type (multi-tenant mode).
 
-Version: **0.1.0.0**.
+Version: **0.1.0.1**.
 
 ## What is in this folder
 
@@ -31,8 +31,8 @@ Version: **0.1.0.0**.
 2. **Build the images.** Only Docker is needed:
 
    ```bash
-   cd iop-gw       && docker build -t iop-gw:0.1.0.0 .
-   cd ../iop-gw-mocks && docker build -t iop-gw-mocks:0.1.0.0 .
+   cd iop-gw       && docker build -t iop-gw:0.1.0.1 .
+   cd ../iop-gw-mocks && docker build -t iop-gw-mocks:0.1.0.1 .
    ```
 
    For Kubernetes, push them to a registry your cluster can pull from.

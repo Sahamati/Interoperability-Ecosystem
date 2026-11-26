@@ -247,7 +247,7 @@ An example entity file is in the comments of `helm/iop-gw/values.yaml`.
 | Value | Default | What it does |
 |---|---|---|
 | `image.repository` | – (required) | Registry and name of the gateway image. Set it to where Sahamati publishes the image, or to your own registry if you mirror it. |
-| `image.tag` | the chart's `appVersion` (`0.1.0.0`) | Image version. Pin an exact version; upgrade it together with the chart. |
+| `image.tag` | the chart's `appVersion` (`0.1.0.1`) | Image version. Pin an exact version; upgrade it together with the chart. |
 | `image.pullPolicy` | `IfNotPresent` | Standard Kubernetes pull policy. |
 | `imagePullSecrets` | `[]` | `[{name: <secret>}]` when your registry needs credentials. |
 
@@ -360,7 +360,7 @@ source inside Docker, so only Docker is needed; the first build takes a few minu
 downloads its dependencies:
 
 ```bash
-cd iop-gw && docker build -t iop-gw:0.1.0.0 .
+cd iop-gw && docker build -t iop-gw:0.1.0.1 .
 ```
 
 Run it with the configuration, the secret files mounted read-only, the secrets as environment
@@ -374,7 +374,7 @@ docker run -d --name iop-gw \
   -v iop-gw-cache:/var/lib/iop-gw/cache \
   --read-only --tmpfs /tmp \
   -e IOPGW_API_TOKEN=<random internal API token> \
-  iop-gw:0.1.0.0
+  iop-gw:0.1.0.1
 ```
 
 The files in the secrets folder must be readable by the gateway's user, uid 10001 (for example
@@ -403,7 +403,7 @@ Requires Java 21.
 
 ```bash
 cd iop-gw && mvn package
-IOPGW_API_TOKEN=<…> java -jar target/iop-gw-0.1.0.0.jar /path/to/config.yaml
+IOPGW_API_TOKEN=<…> java -jar target/iop-gw-0.1.0.1.jar /path/to/config.yaml
 ```
 
 The only argument is the configuration file (default `config.yaml` in the working directory).

@@ -7,11 +7,11 @@
 #   ./smoke.sh                 # both FIUs, both directions
 #   docker compose down -v
 #
-# IOPGW_IMAGE and IOPGW_MOCKS_IMAGE choose the images (default iop-gw:0.1.0.0 and
-# iop-gw-mocks:0.1.0.0).
+# IOPGW_IMAGE and IOPGW_MOCKS_IMAGE choose the images (default iop-gw:0.1.0.1 and
+# iop-gw-mocks:0.1.0.1).
 
 x-gateway: &gateway
-  image: ${IOPGW_IMAGE:-iop-gw:0.1.0.0}
+  image: ${IOPGW_IMAGE:-iop-gw:0.1.0.1}
   env_file: .env
   environment:
     # The image's JVM options, plus trust for the mocks' self-signed certificate.
@@ -36,7 +36,7 @@ x-core: &core
 
 services:
   mocks:
-    image: ${IOPGW_MOCKS_IMAGE:-iop-gw-mocks:0.1.0.0}
+    image: ${IOPGW_MOCKS_IMAGE:-iop-gw-mocks:0.1.0.1}
     volumes:
       - ./mocks.yaml:/etc/iop-gw-mocks/mocks.yaml:ro
       - ./generated:/etc/iop-gw-mocks/generated:ro

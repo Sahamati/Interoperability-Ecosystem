@@ -13,9 +13,9 @@ In FIU and FIP mode, `multiTenant: on` lets one gateway serve several entities o
 The container image builds from source; only Docker is needed:
 
 ```bash
-docker build -t iop-gw:0.1.0.0 .                          # tests skipped
-docker build --build-arg MVN_ARGS= -t iop-gw:0.1.0.0 .    # with the tests
+docker build -t iop-gw:0.1.0.1 .                          # tests skipped
+docker build --build-arg MVN_ARGS= -t iop-gw:0.1.0.1 .    # with the tests
 ```
 
 Without Docker (JDK 21 and Maven 3.6 or later): `mvn package` runs the tests and builds
-`target/iop-gw-0.1.0.0.jar`; run it with `java -jar target/iop-gw-0.1.0.0.jar <config.yaml>`.
+`target/iop-gw-0.1.0.1.jar`; run it with `java -jar target/iop-gw-0.1.0.1.jar <config.yaml>`.

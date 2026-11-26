@@ -53,8 +53,8 @@ Docker Compose. It is the quickest way to see everything working.
 
 ```bash
 # 1. Build the two images (only Docker is needed; the first build takes a few minutes)
-cd iop-gw-components/iop-gw       && docker build -t iop-gw:0.1.0.0 .
-cd ../iop-gw-mocks                && docker build -t iop-gw-mocks:0.1.0.0 .
+cd iop-gw-components/iop-gw       && docker build -t iop-gw:0.1.0.1 .
+cd ../iop-gw-mocks                && docker build -t iop-gw-mocks:0.1.0.1 .
 
 # 2. Generate synthetic keys, credentials and .env (all git-ignored)
 cd ../examples/local
@@ -95,7 +95,7 @@ What the example contains:
 
 ```bash
 cd iop-gw-components/iop-gw-mocks
-docker build -t iop-gw-mocks:0.1.0.0 .
+docker build -t iop-gw-mocks:0.1.0.1 .
 ```
 
 The build compiles the mocks from source inside Docker. Add `--build-arg MVN_ARGS=` to run the tests
@@ -110,7 +110,7 @@ docker run -d --name mocks -p 9443:9443 \
   -v "$PWD/generated:/etc/iop-gw-mocks/generated:ro" \
   -v mocks-out:/var/lib/iop-gw-mocks/out \
   --read-only --tmpfs /tmp \
-  iop-gw-mocks:0.1.0.0
+  iop-gw-mocks:0.1.0.1
 ```
 
 The image runs as a non-root user (uid 10002). Mounted files must be readable by it. The output
@@ -123,7 +123,7 @@ Requires JDK 21 and Maven 3.6 or later.
 ```bash
 cd iop-gw-components/iop-gw-mocks
 mvn package
-java -jar target/iop-gw-mocks-0.1.0.0.jar /path/to/mocks.yaml
+java -jar target/iop-gw-mocks-0.1.0.1.jar /path/to/mocks.yaml
 ```
 
 The only argument is the configuration file (default `mocks.yaml` in the working directory).
@@ -377,7 +377,7 @@ It works on any Kubernetes cluster you can reach with `kubectl` and `helm`.
    |---|---|
    | `context` | The kube context to install into. **Required**: the script never uses your current context by default. |
    | `namespace` | The namespace everything goes into (default `iop-gw-mock-setup`). Uninstalling removes it. |
-   | `images.gateway`, `images.mocks` | The two images, as your cluster pulls them (for example `registry.your-domain.example/iop-gw:0.1.0.0`). |
+   | `images.gateway`, `images.mocks` | The two images, as your cluster pulls them (for example `registry.your-domain.example/iop-gw:0.1.0.1`). |
    | `images.coreStub` | The image the stand-in core runs on (default `python:3.13-alpine`). |
    | `cores.<entity id>` | Where that gateway delivers messages to its core. Empty: the stand-in core. |
 

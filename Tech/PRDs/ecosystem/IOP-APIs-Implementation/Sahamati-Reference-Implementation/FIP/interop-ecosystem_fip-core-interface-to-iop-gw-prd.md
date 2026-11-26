@@ -190,7 +190,7 @@ No other header is needed. `Content-Type` is not required.
 - The request body is **exactly the same payload** the FIP would send to a directly connected
   participant in the matching Direct API call (column "Same payload as the Direct API" in section 3.3).
 - Example: `POST /fip-sgw/FI/Notification` carries exactly the payload the FIP would send in the Direct API `/FI/Notification` call to an AA it is directly connected to.
-- The body must contain `txnid`; `ver` is taken from it.
+- The body must contain `txnid`. Its `ver` is used only in the gateway's error bodies back to the core; the envelope sent on `/iop` always carries `gwApi.ver` (default `1.0.0`), never the payload's `ver`.
 - A Heartbeat (`GET`) has no body.
 - Retries and further routes resend the **same payload, with the same `txnid` in the payload**.
   A duplicate delivery is still possible, so every Target **must** de-duplicate on the payload's
@@ -673,7 +673,7 @@ Error — an invalid set (the same `kid` twice). The current set is kept. (`ver`
 HTTP/1.1 400 Bad Request
 
 {
-  "ver": "1.1.0",
+  "ver": "1.0.0",
   "txnid": "",
   "timestamp": "2026-11-07T11:33:34.509Z",
   "errorCode": "InvalidRequest",
@@ -687,7 +687,7 @@ Error — missing or wrong internal API token.
 HTTP/1.1 400 Bad Request
 
 {
-  "ver": "1.1.0",
+  "ver": "1.0.0",
   "txnid": "",
   "timestamp": "2026-11-07T11:33:34.509Z",
   "errorCode": "InvalidSecurity",

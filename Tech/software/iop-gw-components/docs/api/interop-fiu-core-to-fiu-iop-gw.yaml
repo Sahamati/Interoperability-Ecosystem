@@ -1444,7 +1444,7 @@ paths:
         | Not in linkedAAs, marked interop ready | `/iop/User/discover` through a Connected-AA (routes and retries as for `/fiu-dgw/User/discover`) | The Customer-AA's status is `200` |
         | Not in linkedAAs, not interop ready | Nothing | — |
 
-        - Each AA receives a copy with its own new `txnid` and with `correlationId` set to the `Correlation-Id` header. All other fields are sent as the fiu-core sent them.
+        - Each AA receives a copy with its own new `txnid`, with `correlationId` set to the `Correlation-Id` header and with `ver` set to the gateway's configured version (`gwApi.ver`, default `1.0.0`). All other fields are sent as the fiu-core sent them.
         - The fiu-iop-gw waits until every AA has answered, or until `gwApi.broadcastTimeoutSeconds` (default 10 s). Later answers, errors and AAs that do not answer are left out.
         - The fiu-core's HTTP client timeout should be longer than `gwApi.broadcastTimeoutSeconds`.
 
@@ -1707,7 +1707,7 @@ parameters:
 definitions:
   DirectApiRequest:
     type: object
-    description: The existing payload of the matching Direct API request, exactly as defined in the ReBIT specifications, without any change. It must be a JSON object with `txnid`; `ver` is taken from it. Retries and other routes resend the same payload with the same `txnid`, so Targets must de-duplicate on it.
+    description: The existing payload of the matching Direct API request, exactly as defined in the ReBIT specifications, without any change. It must be a JSON object with `txnid`. Its `ver` is used only in gateway error bodies back to the core; the `/iop` envelope always carries `gwApi.ver` (default `1.0.0`). Retries and other routes resend the same payload with the same `txnid`, so Targets must de-duplicate on it.
     example: |-
       {
         // existing payload of Direct API.
@@ -1732,7 +1732,7 @@ definitions:
       ver:
         type: string
         example: 2.0.0
-        description: From the request body; the gateway's configured version (`gwApi.ver`, default `1.1.0`) if the body has none.
+        description: From the request body; the gateway's configured version (`gwApi.ver`, default `1.0.0`) if the body has none.
       txnid:
         type: string
         example: 3f2b8c1e-7d4a-4c9e-9b1f-2a6d5e8c4b71

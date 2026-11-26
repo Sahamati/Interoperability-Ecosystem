@@ -232,6 +232,7 @@ class UserDiscoveryE2ETest {
         assertEquals("User Found", Json.text(b, "status"));
         assertEquals(txn, Json.text(b, "txnid"), "the core's txnid");
         assertEquals(corr, Json.text(b, "correlationId"));
+        assertEquals("2.0.0", Json.text(b, "ver"), "the merged answer keeps the core's ver");
         Set<String> handles = new HashSet<>();
         b.get("customerDiscoveryResponse").forEach(e -> handles.add(e.get("customerAddress").asText()));
         assertEquals(Set.of("customer-test-001@aa-test-612", "customer-test-001@aa-test-614"), handles,
@@ -250,11 +251,13 @@ class UserDiscoveryE2ETest {
         Set<String> txnids = new HashSet<>();
         for (JsonNode d : directBodies) {
             assertEquals(corr, Json.text(d, "correlationId"));
+            assertEquals("1.0.0", Json.text(d, "ver"), "the Direct API body carries gwApi.ver");
             txnids.add(Json.text(d, "txnid"));
         }
         JsonNode viaIop = Json.parseObject(aa614.core.calls.get(0).body());
         assertEquals("/aa-core/User/discover", aa614.core.calls.get(0).path());
         assertEquals(corr, Json.text(viaIop, "correlationId"));
+        assertEquals("1.0.0", Json.text(viaIop, "ver"), "the body sent via /iop carries gwApi.ver");
         txnids.add(Json.text(viaIop, "txnid"));
         assertEquals(3, txnids.size(), "every request has its own txnid");
         assertTrue(!txnids.contains(txn), "none is the core's txnid");

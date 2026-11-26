@@ -228,9 +228,6 @@ public final class GwApiHandler {
             if (payload == null || Json.text(payload, "txnid") == null) {
                 throw new GwError(400, GwError.INVALID_REQUEST, "body must be a JSON object with txnid");
             }
-            if (Json.text(payload, "ver") != null) {
-                envVer = Json.text(payload, "ver");
-            }
             String inner = innerJws(t, req);
             try {
                 encryptedPayload = Jose.encrypt(inner, encKey);
@@ -341,9 +338,10 @@ public final class GwApiHandler {
         return new Msg.Resp(200, Json.bytes(out));
     }
 
-    /** The core's request for one AA: its own new txnid, the Correlation-Id as correlationId. */
-    private static byte[] discoveryBody(ObjectNode payload, String corr) {
+    /** The core's request for one AA: the gateway's ver, its own new txnid, the Correlation-Id as correlationId. */
+    private byte[] discoveryBody(ObjectNode payload, String corr) {
         ObjectNode b = payload.deepCopy();
+        b.put("ver", gw.gwVer());
         b.put("txnid", Json.newTxnId());
         b.put("correlationId", corr);
         return Json.bytes(b);
@@ -388,8 +386,7 @@ public final class GwApiHandler {
         List<Entity> routes = selectRoutes(t, route.family, aa, null);
         PubKey encKey = aa.encryptionKey().orElseThrow(() -> new IllegalStateException("no encryption key"));
         String enc = Jose.encrypt(gw.signCompact(t, body), encKey);
-        String ver = Json.text(payload, "ver") != null ? Json.text(payload, "ver") : gw.gwVer();
-        Msg.Resp resp = send(null, r, c, aa, routes, enc, ver, httpRetries, routeRetries);
+        Msg.Resp resp = send(null, r, c, aa, routes, enc, gw.gwVer(), httpRetries, routeRetries);
         if (resp.status != 200) {
             throw new IllegalStateException("HTTP " + resp.status);
         }

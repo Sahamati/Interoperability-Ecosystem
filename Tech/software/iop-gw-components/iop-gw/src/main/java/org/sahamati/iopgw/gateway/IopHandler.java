@@ -39,7 +39,6 @@ public final class IopHandler {
 
     /** Per-request context gathered as the pipeline runs (for errors and audit records). */
     private static final class Ctx {
-        String ver;
         String txnid;
         String correlationId;
         String peer;
@@ -86,7 +85,7 @@ public final class IopHandler {
         f.put("method", req.method);
         f.put("path", req.path);
         f.put("peer", ctx.peer);
-        f.put("ver", ctx.ver);
+        f.put("ver", gw.gwVer());
         f.put("txnid", ctx.txnid);
         f.put("correlationId", ctx.correlationId);
         f.put("initiator", ctx.initiator);
@@ -162,7 +161,6 @@ public final class IopHandler {
         if (env == null || Json.text(env, "txnid") == null) {
             throw new GwError(400, GwError.INVALID_REQUEST, "body must be a JSON envelope with txnid");
         }
-        ctx.ver = Json.text(env, "ver");
         ctx.txnid = Json.text(env, "txnid");
         String corr = Json.text(env, "correlationId");
         if (corr == null || corr.isEmpty()) {
@@ -306,7 +304,7 @@ public final class IopHandler {
             throw new GwError(500, GwError.INTERNAL, "unable to encrypt for the Initiator");
         }
         ObjectNode reply = Json.object();
-        reply.put("ver", ctx.ver);
+        reply.put("ver", gw.gwVer());
         reply.put("timestamp", Json.now());
         reply.put("txnid", ctx.txnid);
         reply.put("correlationId", ctx.correlationId);
@@ -355,9 +353,7 @@ public final class IopHandler {
 
         // New envelope: new txnid for the hop -> Target leg, the same on every retry.
         ObjectNode out = Json.object();
-        if (ctx.ver != null) {
-            out.put("ver", ctx.ver);
-        }
+        out.put("ver", gw.gwVer());
         out.put("timestamp", Json.now());
         String legTxn = Json.newTxnId();
         out.put("txnid", legTxn);
@@ -401,7 +397,7 @@ public final class IopHandler {
             rf.put("path", outPath);
             rf.put("peer", target.id());
             rf.put("attempt", attempt);
-            rf.put("ver", ctx.ver);
+            rf.put("ver", gw.gwVer());
             rf.put("txnid", legTxn);
             rf.put("correlationId", ctx.correlationId);
             rf.put("initiator", ctx.initiator);
@@ -502,7 +498,7 @@ public final class IopHandler {
             return signed(t, resp.status(), Json.bytes(rb));
         }
         ObjectNode err = Json.object();
-        err.put("ver", ctx.ver);
+        err.put("ver", gw.gwVer());
         err.put("txnid", ctx.txnid);
         err.put("timestamp", Json.now());
         err.put("correlationId", ctx.correlationId);
@@ -595,7 +591,7 @@ public final class IopHandler {
     private Msg.Resp errorResponse(GwError e, Ctx ctx) {
         Tenant signer = ctx.tenant != null ? ctx.tenant : gw.tenants.only().orElse(null);
         ObjectNode err = Json.object();
-        err.put("ver", ctx.ver != null ? ctx.ver : gw.gwVer());
+        err.put("ver", gw.gwVer());
         err.put("txnid", ctx.txnid != null ? ctx.txnid : Json.newTxnId());
         err.put("timestamp", Json.now());
         if (ctx.correlationId != null && GwError.DOWNSTREAM.equals(e.code)) {

@@ -70,7 +70,7 @@ public final class Gateway {
     }
 
     public String gwVer() {
-        return config.gwApi != null ? config.gwApi.ver : "1.1.0";
+        return config.gwApi != null ? config.gwApi.ver : "1.0.0";
     }
 
     public Duration forwardingTimeout() {

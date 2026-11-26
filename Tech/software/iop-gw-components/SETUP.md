@@ -554,7 +554,7 @@ then `hopPreference`, then the remaining eligible hops in random order.
 | `gwApi.token` | – | The internal API token (`${NAME}`). Your core sends `Authorization: Bearer <token>` on every call. Without it, internal calls need no authorization (a warning is logged). **Set it in production.** In multi-tenant mode each entity has its own, in its entity file. |
 | `gwApi.maxRetries` | `3` | Upper limit on your core's `Http-Retries` header. |
 | `gwApi.maxRouteRetries` | `2` | Upper limit on your core's `Route-Retries` header. |
-| `gwApi.ver` | `1.1.0` | API version used when a payload carries none (e.g. Heartbeat). |
+| `gwApi.ver` | `1.0.0` | The `ver` of everything the gateway sends on `/iop` (envelopes, replies as the Target, its own `/iop` errors) and of each broadcast `/User/discover` body, whatever `ver` the core's payload has. Errors back to the core use the payload's `ver`, or this value when the payload has none (e.g. Heartbeat). |
 | `gwApi.broadcastTimeoutSeconds` | `10` (FIU mode only) | How long the user discovery broadcast waits for the AAs. |
 
 ### 5.9 Forwarding (AA mode)

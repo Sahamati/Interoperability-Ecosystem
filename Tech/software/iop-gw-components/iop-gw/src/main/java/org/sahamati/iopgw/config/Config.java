@@ -183,7 +183,7 @@ public final class Config {
         public String httpListenAddr;
         public Tls tls;
         public String token;
-        public String ver = "1.1.0";
+        public String ver = "1.0.0";
         public Integer maxRetries = 3;
         public Integer maxRouteRetries = 2;
         /** FIU mode: how long /fiu-dgw/broadcast/User/discover waits for the AAs; default 10. */

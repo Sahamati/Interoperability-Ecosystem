@@ -491,7 +491,7 @@ paths:
 definitions:
   DirectApiRequest:
     type: object
-    description: The existing payload of the matching Direct API request, exactly as defined in the ReBIT specifications, without any change. It must be a JSON object with `txnid`; `ver` is taken from it. Retries and other routes resend the same payload with the same `txnid`, so Targets must de-duplicate on it.
+    description: The existing payload of the matching Direct API request, exactly as defined in the ReBIT specifications, without any change. It must be a JSON object with `txnid`. Retries and other routes resend the same payload with the same `txnid`, so Targets must de-duplicate on it.
     example: |-
       {
         // existing payload of Direct API.
@@ -515,8 +515,8 @@ definitions:
     properties:
       ver:
         type: string
-        example: 1.1.0
-        description: From the request body; the gateway's configured version (`gwApi.ver`, default `1.1.0`) if the body has none.
+        example: 1.0.0
+        description: From the request body; the gateway's configured version (`gwApi.ver`, default `1.0.0`) if the body has none.
       txnid:
         type: string
         example: 3f2b8c1e-7d4a-4c9e-9b1f-2a6d5e8c4b71

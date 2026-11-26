@@ -287,7 +287,7 @@ paths:
 definitions:
   DirectApiRequest:
     type: object
-    description: The existing payload of the matching Direct API request, exactly as defined in the ReBIT specifications, without any change. It must be a JSON object with `txnid`; `ver` is taken from it. Retries and other routes resend the same payload with the same `txnid`, so Targets must de-duplicate on it.
+    description: The existing payload of the matching Direct API request, exactly as defined in the ReBIT specifications, without any change. It must be a JSON object with `txnid`. Retries and other routes resend the same payload with the same `txnid`, so Targets must de-duplicate on it.
     example: |-
       {
         // existing payload of Direct API.

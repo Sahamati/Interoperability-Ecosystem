@@ -34,6 +34,16 @@ Encryption, hashing, Central Registry, Token Service and AIG specifications.
 | AIG APIs v1.2 (document) | [specifications/AIG/interop-Sahamati-AIG-APIs_v1.2.pdf](specifications/AIG/interop-Sahamati-AIG-APIs_v1.2.pdf) |
 | AIG APIs v1.2 (OpenAPI) | [specifications/AIG/interop-Sahamati-AIG-APIs_v1.2.yaml](specifications/AIG/interop-Sahamati-AIG-APIs_v1.2.yaml) |
 
+## UX guidelines and redirection
+
+Customer experience guidelines and the user redirection implementation guide.
+
+| Item | Path |
+|---|---|
+| Customer Experience Guidelines for Interoperability v1.0.0 (17 Nov 2026) | [specifications/UX-Guidelines-and-Redirection/interop-Customer Experience Guidelines for Interoperability v1.0.0 (20261117).pdf](<specifications/UX-Guidelines-and-Redirection/interop-Customer Experience Guidelines for Interoperability v1.0.0 (20261117).pdf>) |
+| Customer–AA Redirection: Interop Implementation Guide v2.0.1 | [specifications/UX-Guidelines-and-Redirection/interop-Customer_AA_Redirection_Interop_Impl_Guide_v2.0.1.docx.pdf](specifications/UX-Guidelines-and-Redirection/interop-Customer_AA_Redirection_Interop_Impl_Guide_v2.0.1.docx.pdf) |
+| Redirection features not in the 31 Dec 2026 release (to be solved after) | [specifications/UX-Guidelines-and-Redirection/interop-Redirection Features-to-be-Solved-post-Dec-31st-release.docx.pdf](<specifications/UX-Guidelines-and-Redirection/interop-Redirection Features-to-be-Solved-post-Dec-31st-release.docx.pdf>) |
+
 ## Proposed ReBIT specifications
 
 Proposed specifications, not yet approved by ReBIT.

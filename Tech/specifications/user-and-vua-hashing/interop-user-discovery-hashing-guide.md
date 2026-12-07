@@ -39,15 +39,14 @@ For both values:
 
 ## 4. vuaHash
 
-The VUA is hashed **as it is**. No change is made before hashing: no change of upper or lower case,
-no removal of spaces, no other change.
+The VUA is normalized to lower case first and then a hash is generated.
 
 | VUA | vuaHash |
 |---|---|
 | `customer123@aa-identifier` | `fjMIwrClcgKEWKwUImh4z5T0PMMtZaxOPIqsNf4P1lY` |
 
-Because the VUA is not changed, two spellings of a VUA (for example a different case) give
-different hashes.
+Because the VUA is normalized to lower case, spellings of a VUA that differ only in case (for
+example `Customer123@AA-Identifier`) give the same hash.
 
 ## 5. mobileHash
 

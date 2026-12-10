@@ -6,7 +6,7 @@ info:
        The Account Aggregator (AA) Interoperability APIs enable communication between unconnected FIUs and AAs, and unconnected FIPs and AAs. These APIs facilitate the flow of information between unconnected entities, with their mutually linked AAs acting as gateways. Eventually, customers would be able to use any FIU of their choice to fetch their financial information from any FIP of their choice. Subject to approval by ReBIT.
 
     ---
-  version: 1.0.0.1
+  version: 1.1.0.1
   title: Account Aggregator Interoperability API
   x-custom-tags:
     x-api-name: Account Aggregator (AA) Interoperability API
@@ -2500,7 +2500,7 @@ definitions:
     properties:
       ver:
         type: string
-        example: 2.0.0
+        example: 1.0.0
         xml:
           attribute: true
         description: API version.
@@ -2903,7 +2903,7 @@ definitions:
     properties:
       ver:
         type: string
-        example: 2.0.0
+        example: 1.0.0
         xml:
           attribute: true
         description: API version
@@ -2979,7 +2979,7 @@ definitions:
     properties:
       ver:
         type: string
-        example: 2.0.0
+        example: 1.0.0
         xml:
           attribute: true
         description: API version.
@@ -3112,7 +3112,7 @@ definitions:
         description: The customer-vua generated during the registration with the AA.
       maskedMobile:
         type: string
-        example: XXXXXXXXXX
+        example: XXXXXX9264
         xml:
           attribute: true
         description: Customer’s registered mobile number. Used particularly when broadcast discovery is required.

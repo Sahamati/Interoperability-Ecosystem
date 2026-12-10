@@ -649,7 +649,7 @@ inside `encryptedPayload` on `/iop/User/discover`.
 | `timestamp` | Now, UTC |
 | `txnid` | The id of this request (UUID): a new one for each AA asked (section 1.17.3) |
 | `correlationId` | The discovery flow's correlation id (UUID): the same for every AA asked |
-| `customer.vuaHash` | SHA-256 of the VUA as it is, base64url-encoded without padding (User Discovery Hashing Guide, `user-discovery-hashing-guide.md`) |
+| `customer.vuaHash` | SHA-256 of the lower-cased VUA, base64url-encoded without padding (User Discovery Hashing Guide, `user-discovery-hashing-guide.md`) |
 | `customer.mobileHash` | SHA-256 of the mobile number normalised to `+91` followed by 10 digits, base64url-encoded without padding (User Discovery Hashing Guide) |
 
 At least one of `vuaHash` and `mobileHash` is present.

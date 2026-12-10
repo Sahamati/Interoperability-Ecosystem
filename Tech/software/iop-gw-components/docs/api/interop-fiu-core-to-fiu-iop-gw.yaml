@@ -1876,7 +1876,7 @@ definitions:
       vuaHash:
         type: string
         example: synthetic-vua-hash
-        description: SHA-256 of the VUA, base64url without padding.
+        description: SHA-256 of the lower-cased VUA, base64url without padding.
       mobileHash:
         type: string
         example: synthetic-mobile-hash

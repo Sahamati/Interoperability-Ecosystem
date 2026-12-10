@@ -519,7 +519,7 @@ number of every customer whose attested handle is held by the AA.
 
 | Entry | Value |
 |---|---|
-| VUA hash | SHA-256 of the VUA as it is, base64url-encoded without padding (User Discovery Hashing Guide, `user-discovery-hashing-guide.md`) (as `customer.vuaHash` in the request) |
+| VUA hash | SHA-256 of the lower-cased VUA, base64url-encoded without padding (User Discovery Hashing Guide, `user-discovery-hashing-guide.md`) (as `customer.vuaHash` in the request) |
 | Mobile hash | SHA-256 of the customer's mobile number normalised to `+91` followed by 10 digits, base64url-encoded without padding (User Discovery Hashing Guide) (as `customer.mobileHash` in the request) |
 | VUA | The customer address (user handle) |
 | `linkRefNumber` | The link reference number of the attested handle |

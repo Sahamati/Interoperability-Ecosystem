@@ -849,7 +849,7 @@ and the body of the Direct API `/User/discover`.
 | Field | Value |
 |---|---|
 | `ver`, `timestamp`, `txnid`, `correlationId` | As in the other Direct APIs. The FIU sends a new `txnid` to each AA and the same `correlationId` to all |
-| `customer.vuaHash` | SHA-256 of the VUA as it is, base64url-encoded without padding (User Discovery Hashing Guide, `user-discovery-hashing-guide.md`) |
+| `customer.vuaHash` | SHA-256 of the lower-cased VUA, base64url-encoded without padding (User Discovery Hashing Guide, `user-discovery-hashing-guide.md`) |
 | `customer.mobileHash` | SHA-256 of the mobile number normalised to `+91` followed by 10 digits, base64url-encoded without padding (User Discovery Hashing Guide) |
 
 At least one of `vuaHash` and `mobileHash` is present.
@@ -903,7 +903,7 @@ request (section 1.18.1).
 
 | Entry | Value |
 |---|---|
-| VUA hash | SHA-256 of the VUA as it is, base64url-encoded without padding (User Discovery Hashing Guide, `user-discovery-hashing-guide.md`) |
+| VUA hash | SHA-256 of the lower-cased VUA, base64url-encoded without padding (User Discovery Hashing Guide, `user-discovery-hashing-guide.md`) |
 | Mobile hash | SHA-256 of the customer's mobile number normalised to `+91` followed by 10 digits, base64url-encoded without padding (User Discovery Hashing Guide) |
 | VUA | The customer address (user handle) |
 | `linkRefNumber` | The link reference number of the attested handle |

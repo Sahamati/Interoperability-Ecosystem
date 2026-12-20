@@ -8,7 +8,7 @@ info:
 
     ---
   version: 1.1.0.1
-  title: Financial Information Provider Interoperability API
+  title: Financial Information Provider Interoperability API - Proposed, unapproved.
   x-custom-tags:
     x-api-name: Financial Information Provider (FIP) Interoperability API
 tags:

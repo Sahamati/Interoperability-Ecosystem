@@ -31,8 +31,8 @@ Encryption, hashing, Central Registry, Token Service and AIG specifications.
 | Central Registry: entityinfo API | [specifications/CR-and-TokenService-APIs/interop-central-registry-entityinfo-api.md](specifications/CR-and-TokenService-APIs/interop-central-registry-entityinfo-api.md) |
 | CR & Token Service APIs v1.0 (document) | [specifications/CR-and-TokenService-APIs/interop-Sahamati-Interop-CR-Token-APIs_v1.0.pdf](specifications/CR-and-TokenService-APIs/interop-Sahamati-Interop-CR-Token-APIs_v1.0.pdf) |
 | CR & Token Service APIs v1.0 (OpenAPI) | [specifications/CR-and-TokenService-APIs/interop-Sahamati-Interop-CR-Token-APIs_v1.0.yaml](specifications/CR-and-TokenService-APIs/interop-Sahamati-Interop-CR-Token-APIs_v1.0.yaml) |
-| AIG APIs v1.2 (document) | [specifications/AIG/interop-Sahamati-AIG-APIs_v1.2.pdf](specifications/AIG/interop-Sahamati-AIG-APIs_v1.2.pdf) |
-| AIG APIs v1.2 (OpenAPI) | [specifications/AIG/interop-Sahamati-AIG-APIs_v1.2.yaml](specifications/AIG/interop-Sahamati-AIG-APIs_v1.2.yaml) |
+| AIG APIs v1.3 (document) | [specifications/AIG/interop-Sahamati-AIG-APIs_v1.3.pdf](specifications/AIG/interop-Sahamati-AIG-APIs_v1.3.pdf) |
+| AIG APIs v1.3 (OpenAPI) | [specifications/AIG/interop-Sahamati-AIG-APIs_v1.3.yaml](specifications/AIG/interop-Sahamati-AIG-APIs_v1.3.yaml) |
 
 ## UX guidelines and redirection
 
@@ -41,7 +41,7 @@ Customer experience guidelines and the user redirection implementation guide.
 | Item | Path |
 |---|---|
 | Customer Experience Guidelines for Interoperability v1.0.0 (17 Nov 2026) | [specifications/UX-Guidelines-and-Redirection/interop-Customer Experience Guidelines for Interoperability v1.0.0 (20261117).pdf](<specifications/UX-Guidelines-and-Redirection/interop-Customer Experience Guidelines for Interoperability v1.0.0 (20261117).pdf>) |
-| Customer–AA Redirection: Interop Implementation Guide v2.0.1 | [specifications/UX-Guidelines-and-Redirection/interop-Customer_AA_Redirection_Interop_Impl_Guide_v2.0.1.docx.pdf](specifications/UX-Guidelines-and-Redirection/interop-Customer_AA_Redirection_Interop_Impl_Guide_v2.0.1.docx.pdf) |
+| Customer–AA Redirection: Interop Implementation Guide v2.0.3 | [specifications/UX-Guidelines-and-Redirection/Customer_AA_Redirection_Interop_Impl_Guide_v2.0.3.pdf](specifications/UX-Guidelines-and-Redirection/Customer_AA_Redirection_Interop_Impl_Guide_v2.0.3.pdf) |
 | Redirection features not in the 31 Dec 2026 release (to be solved after) | [specifications/UX-Guidelines-and-Redirection/interop-Redirection Features-to-be-Solved-post-Dec-31st-release.docx.pdf](<specifications/UX-Guidelines-and-Redirection/interop-Redirection Features-to-be-Solved-post-Dec-31st-release.docx.pdf>) |
 
 ## Proposed ReBIT specifications
@@ -50,9 +50,11 @@ Proposed specifications, not yet approved by ReBIT.
 
 | Item | Path |
 |---|---|
-| AA Interop 1.0.0 | [specifications/proposed-unapproved-rebit-api-specifications/AA_Interop_1_0_0_1.yaml](specifications/proposed-unapproved-rebit-api-specifications/AA_Interop_1_0_0_1.yaml) |
-| FIU Interop 1.0.0 | [specifications/proposed-unapproved-rebit-api-specifications/FIU_Interop_1_0_0_1.yaml](specifications/proposed-unapproved-rebit-api-specifications/FIU_Interop_1_0_0_1.yaml) |
-| FIP Interop 1.0.0 | [specifications/proposed-unapproved-rebit-api-specifications/FIP_Interop_1_0_0_1.yaml](specifications/proposed-unapproved-rebit-api-specifications/FIP_Interop_1_0_0_1.yaml) |
+| AA Interop 1.1.0.1 | [specifications/proposed-unapproved-rebit-api-specifications/AA_Interop_1_1_0_1.yaml](specifications/proposed-unapproved-rebit-api-specifications/AA_Interop_1_1_0_1.yaml) |
+| FIU Interop 1.1.0.1 | [specifications/proposed-unapproved-rebit-api-specifications/FIU_Interop_1_1_0_1.yaml](specifications/proposed-unapproved-rebit-api-specifications/FIU_Interop_1_1_0_1.yaml) |
+| FIP Interop 1.1.0.1 | [specifications/proposed-unapproved-rebit-api-specifications/FIP_Interop_1_1_0_1.yaml](specifications/proposed-unapproved-rebit-api-specifications/FIP_Interop_1_1_0_1.yaml) |
+| AA 2.1.0 | [specifications/proposed-unapproved-rebit-api-specifications/AA_2_1_0.yaml](specifications/proposed-unapproved-rebit-api-specifications/AA_2_1_0.yaml) |
+| FIU 2.0.0 | [specifications/proposed-unapproved-rebit-api-specifications/FIU_2_0_0.yaml](specifications/proposed-unapproved-rebit-api-specifications/FIU_2_0_0.yaml) |
 | FIP 2.2.0 | [specifications/proposed-unapproved-rebit-api-specifications/FIP_2_2_0.yaml](specifications/proposed-unapproved-rebit-api-specifications/FIP_2_2_0.yaml) |
 
 ## IOP Gw software and components
@@ -74,7 +76,12 @@ Deploying and testing the IOP Gateway.
 
 | Item | Path |
 |---|---|
+| Overview (README) | [software/iop-gw-components/README.md](software/iop-gw-components/README.md) |
 | Set-up guide | [software/iop-gw-components/SETUP.md](software/iop-gw-components/SETUP.md) |
+| Mock services set-up guide (token service, CR, AIG) | [software/iop-gw-components/MOCK_SETUP.md](software/iop-gw-components/MOCK_SETUP.md) |
 | Core ↔ IOP Gateway APIs (OpenAPI) | [software/iop-gw-components/docs/api](software/iop-gw-components/docs/api) |
 | Helm chart | [software/iop-gw-components/helm/iop-gw](software/iop-gw-components/helm/iop-gw) |
 | Helm production values | [software/iop-gw-components/helm/iop-gw/values-production.yaml](software/iop-gw-components/helm/iop-gw/values-production.yaml) |
+| Helm chart: mock services | [software/iop-gw-components/helm/iop-gw-mocks](software/iop-gw-components/helm/iop-gw-mocks) |
+| Local example: single-tenant | [software/iop-gw-components/examples/local](software/iop-gw-components/examples/local) |
+| Local example: multi-tenant | [software/iop-gw-components/examples/local-multi-tenant](software/iop-gw-components/examples/local-multi-tenant) |

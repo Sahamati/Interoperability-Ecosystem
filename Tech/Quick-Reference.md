@@ -43,7 +43,7 @@ Customer experience guidelines and the Customer–AA redirection guides.
 | Item | Path |
 |---|---|
 | Customer–AA Redirection: Solution Guide v2.0.4 | [specifications/UX-Guidelines-and-Redirection/v2.0.4/customer-aa-redirection-solution-guide-v2.0.4.pdf](specifications/UX-Guidelines-and-Redirection/v2.0.4/customer-aa-redirection-solution-guide-v2.0.4.pdf) |
-| Customer–AA Redirection: Phase 0 Implementation Guide v2.0.4 | [specifications/UX-Guidelines-and-Redirection/v2.0.4/customer-aa-redirection-phase0-implementation-guide-v2.0.4.pdf](specifications/UX-Guidelines-and-Redirection/v2.0.4/customer-aa-redirection-phase0-implementation-guide-v2.0.4.pdf) |
+| Customer–AA Redirection: Implementation Guide v2.0.4 | [specifications/UX-Guidelines-and-Redirection/v2.0.4/customer-aa-redirection-implementation-guide-v2.0.4.pdf](specifications/UX-Guidelines-and-Redirection/v2.0.4/customer-aa-redirection-implementation-guide-v2.0.4.pdf) |
 | Customer–AA Redirection: Test Vectors v2.0.4 (synthetic data, throwaway test keys) | [specifications/UX-Guidelines-and-Redirection/v2.0.4/customer-aa-redirection-test-vectors-v2.0.4.json](specifications/UX-Guidelines-and-Redirection/v2.0.4/customer-aa-redirection-test-vectors-v2.0.4.json) |
 
 ### Customer experience guidelines and redirection v2.0.3

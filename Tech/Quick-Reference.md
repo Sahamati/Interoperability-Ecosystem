@@ -36,13 +36,23 @@ Encryption, hashing, Central Registry, Token Service and AIG specifications.
 
 ## UX guidelines and redirection
 
-Customer experience guidelines and the user redirection implementation guide.
+Customer experience guidelines and the Customer–AA redirection guides.
+
+### Redirection v2.0.4 (latest)
 
 | Item | Path |
 |---|---|
-| Customer Experience Guidelines for Interoperability v1.0.0 (17 Nov 2026) | [specifications/UX-Guidelines-and-Redirection/interop-Customer Experience Guidelines for Interoperability v1.0.0 (20261117).pdf](<specifications/UX-Guidelines-and-Redirection/interop-Customer Experience Guidelines for Interoperability v1.0.0 (20261117).pdf>) |
-| Customer–AA Redirection: Interop Implementation Guide v2.0.3 | [specifications/UX-Guidelines-and-Redirection/Customer_AA_Redirection_Interop_Impl_Guide_v2.0.3.pdf](specifications/UX-Guidelines-and-Redirection/Customer_AA_Redirection_Interop_Impl_Guide_v2.0.3.pdf) |
-| Redirection features not in the 31 Dec 2026 release (to be solved after) | [specifications/UX-Guidelines-and-Redirection/interop-Redirection Features-to-be-Solved-post-Dec-31st-release.docx.pdf](<specifications/UX-Guidelines-and-Redirection/interop-Redirection Features-to-be-Solved-post-Dec-31st-release.docx.pdf>) |
+| Customer–AA Redirection: Solution Guide v2.0.4 | [specifications/UX-Guidelines-and-Redirection/v2.0.4/customer-aa-redirection-solution-guide-v2.0.4.pdf](specifications/UX-Guidelines-and-Redirection/v2.0.4/customer-aa-redirection-solution-guide-v2.0.4.pdf) |
+| Customer–AA Redirection: Phase 0 Implementation Guide v2.0.4 | [specifications/UX-Guidelines-and-Redirection/v2.0.4/customer-aa-redirection-phase0-implementation-guide-v2.0.4.pdf](specifications/UX-Guidelines-and-Redirection/v2.0.4/customer-aa-redirection-phase0-implementation-guide-v2.0.4.pdf) |
+| Customer–AA Redirection: Test Vectors v2.0.4 (synthetic data, throwaway test keys) | [specifications/UX-Guidelines-and-Redirection/v2.0.4/customer-aa-redirection-test-vectors-v2.0.4.json](specifications/UX-Guidelines-and-Redirection/v2.0.4/customer-aa-redirection-test-vectors-v2.0.4.json) |
+
+### Customer experience guidelines and redirection v2.0.3
+
+| Item | Path |
+|---|---|
+| Customer Experience Guidelines for Interoperability v1.0.0 (17 Nov 2026) | [specifications/UX-Guidelines-and-Redirection/v2.0.3/interop-Customer Experience Guidelines for Interoperability v1.0.0 (20261117).pdf](<specifications/UX-Guidelines-and-Redirection/v2.0.3/interop-Customer Experience Guidelines for Interoperability v1.0.0 (20261117).pdf>) |
+| Customer–AA Redirection: Interop Implementation Guide v2.0.3 (previous version) | [specifications/UX-Guidelines-and-Redirection/v2.0.3/Customer_AA_Redirection_Interop_Impl_Guide_v2.0.3.pdf](specifications/UX-Guidelines-and-Redirection/v2.0.3/Customer_AA_Redirection_Interop_Impl_Guide_v2.0.3.pdf) |
+| Redirection features not in the 31 Dec 2026 release (to be solved after) | [specifications/UX-Guidelines-and-Redirection/v2.0.3/interop-Redirection Features-to-be-Solved-post-Dec-31st-release.docx.pdf](<specifications/UX-Guidelines-and-Redirection/v2.0.3/interop-Redirection Features-to-be-Solved-post-Dec-31st-release.docx.pdf>) |
 
 ## Proposed ReBIT specifications
 
